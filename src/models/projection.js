@@ -21,6 +21,10 @@ const projectionSchema = new mongoose.Schema({
     type: Number,
     default: 0
   },
+  av: {
+    type: Boolean,
+    required: false
+  },
   createdAt: {
     type: Date,
     default: Date.now

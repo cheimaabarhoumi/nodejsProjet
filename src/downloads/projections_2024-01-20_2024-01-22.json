@@ -1,0 +1,241 @@
+[
+  {
+    "_id": "6925cc5a195c65ae98a9454d",
+    "horaire_id": {
+      "_id": "6925cadc195c65ae98a94535",
+      "heure": "15:00",
+      "date": "2024-01-21T00:00:00.000Z"
+    },
+    "film_id": "film_001",
+    "salle_id": "salle_001",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "createdAt": "2025-11-25T15:33:46.613Z",
+    "updatedAt": "2025-11-25T15:33:46.613Z",
+    "__v": 0,
+    "date": "2024-01-21T00:00:00.000Z",
+    "heure": "15:00",
+    "datetime": "2024-01-21T14:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "6925cc0e195c65ae98a94549",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_003",
+    "salle_id": "salle_003",
+    "film_titre": "Interstellar",
+    "salle_numero": "C1",
+    "capacite": 120,
+    "places_disponibles": 120,
+    "createdAt": "2025-11-25T15:32:30.055Z",
+    "updatedAt": "2025-11-25T15:32:30.055Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69278a44435f2924deb5b15c",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_100000",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-26T23:16:20.440Z",
+    "updatedAt": "2025-11-26T23:16:20.440Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69278228a44c43c55f16c31c",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_50",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-26T22:41:44.323Z",
+    "updatedAt": "2025-11-26T22:41:44.323Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69278111b3168eea0c6ffaf0",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_60",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-26T22:37:05.014Z",
+    "updatedAt": "2025-11-26T22:37:05.014Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "692786e32de410e014072ed6",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_70",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-26T23:01:55.747Z",
+    "updatedAt": "2025-11-26T23:01:55.747Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69275d70eb960a1bbd2306e7",
+    "horaire_id": {
+      "_id": "6925caf3195c65ae98a9453b",
+      "heure": "22:00",
+      "date": "2024-01-22T00:00:00.000Z"
+    },
+    "film_id": "film_90",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-26T20:05:04.352Z",
+    "updatedAt": "2025-11-26T20:05:04.352Z",
+    "__v": 0,
+    "date": "2024-01-22T00:00:00.000Z",
+    "heure": "22:00",
+    "datetime": "2024-01-22T21:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "6925d2ec195c65ae98a94561",
+    "horaire_id": {
+      "_id": "6925d2ce195c65ae98a9455e",
+      "heure": "09:00",
+      "date": "2024-01-20T00:00:00.000Z"
+    },
+    "film_id": "film_001",
+    "salle_id": "salle_001",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "createdAt": "2025-11-25T16:01:48.492Z",
+    "updatedAt": "2025-11-25T16:01:48.492Z",
+    "__v": 0,
+    "date": "2024-01-20T00:00:00.000Z",
+    "heure": "09:00",
+    "datetime": "2024-01-20T08:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "692780f0b3168eea0c6ffaed",
+    "horaire_id": {
+      "_id": "6925d2ce195c65ae98a9455e",
+      "heure": "09:00",
+      "date": "2024-01-20T00:00:00.000Z"
+    },
+    "film_id": "film_005",
+    "salle_id": "salle_001",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": false,
+    "createdAt": "2025-11-26T22:36:32.567Z",
+    "updatedAt": "2025-11-26T22:36:32.567Z",
+    "__v": 0,
+    "date": "2024-01-20T00:00:00.000Z",
+    "heure": "09:00",
+    "datetime": "2024-01-20T08:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69280ad58d94d457016dbbd2",
+    "horaire_id": {
+      "_id": "69280a6db7e741faf55a7568",
+      "heure": "12:00",
+      "date": "2024-01-20T00:00:00.000Z"
+    },
+    "film_id": "film_100000",
+    "salle_id": "salle_086",
+    "film_titre": "Avatar",
+    "salle_numero": "A1",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-27T08:24:53.606Z",
+    "updatedAt": "2025-11-27T08:24:53.606Z",
+    "__v": 0,
+    "date": "2024-01-20T00:00:00.000Z",
+    "heure": "12:00",
+    "datetime": "2024-01-20T11:00:00.000Z",
+    "taux_occupation": "0.00%"
+  },
+  {
+    "_id": "69280b3d8d94d457016dbbd5",
+    "horaire_id": {
+      "_id": "69280a75b7e741faf55a756a",
+      "heure": "15:00",
+      "date": "2024-01-21T00:00:00.000Z"
+    },
+    "film_id": "film_2",
+    "salle_id": "salle_09",
+    "film_titre": "howtobesingle",
+    "salle_numero": "A2",
+    "capacite": 100,
+    "places_disponibles": 100,
+    "av": true,
+    "createdAt": "2025-11-27T08:26:37.646Z",
+    "updatedAt": "2025-11-27T08:26:37.646Z",
+    "__v": 0,
+    "date": "2024-01-21T00:00:00.000Z",
+    "heure": "15:00",
+    "datetime": "2024-01-21T14:00:00.000Z",
+    "taux_occupation": "0.00%"
+  }
+]

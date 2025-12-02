@@ -14,4 +14,6 @@ router.put('/:id', projectionController.updateProjection);
 
 router.delete('/:id', projectionController.deleteProjection);
 
+router.get('/', projectionController.getAllProjections);
+
 module.exports = router;

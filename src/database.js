@@ -3,9 +3,9 @@ const mongoose = require("mongoose");
 async function connectDB() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("✔ MongoDB connecté");
+    console.log('Database connected successfully');
   } catch (error) {
-    console.error("❌ Erreur connexion MongoDB :", error.message);
+    console.error('Database connection error:', error.message);
   }
 }
 
