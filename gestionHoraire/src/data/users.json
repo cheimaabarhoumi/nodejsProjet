@@ -1,0 +1,17 @@
+[
+  {
+    "id": "user_001",
+    "nom": "cheima Barhoumi",
+    "prenom": "Barhoumi",
+    "email": "cheymabarhoumi82@gmail.com",
+    "telephone": "+216 98 123 456",
+    "dateInscription": "2024-01-15",
+    "preferences": {
+      "notifications": true,
+      "notificationParEmail": true,
+      "genresFavoris": ["Action", "Sci-Fi"],
+      "recevoirAvisNouveau": true
+    }
+  
+  }
+]
