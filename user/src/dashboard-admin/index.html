@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Service Utilisateurs</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Dashboard Admin - Service Utilisateurs</h1>
+
+        <div class="stats">
+            <h2>Utilisateurs connectés en temps réel :</h2>
+            <p id="connectedUsers">0</p>
+        </div>
+
+        <div class="new-users">
+            <h2>Nouvel utilisateur inscrit :</h2>
+            <ul id="newUsers"></ul>
+        </div>
+
+        <div class="notifications">
+            <h2>Notifications :</h2>
+            <ul id="notifications"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
