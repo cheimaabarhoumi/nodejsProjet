@@ -16,6 +16,16 @@ app.use((req, res, next) => {
     next();
 });
 
+// Health check endpoint (avant le routing)
+app.get('/health', (req, res) => {
+    res.json({
+        success: true,
+        service: 'gateway',
+        status: 'healthy',
+        timestamp: new Date()
+    });
+});
+
 // Service routing configuration
 const serviceRoutes = {
     '/api/films': 'service-films',
@@ -78,12 +88,18 @@ app.use(async (req, res) => {
 
         console.log(`→ Routing to: ${targetUrl}`);
 
+        // Filtrer les headers problématiques
+        const headersToForward = { ...req.headers };
+        delete headersToForward.host;
+        delete headersToForward['content-length'];
+        delete headersToForward.connection;
+
         const response = await axios({
             method: req.method,
             url: targetUrl,
             data: req.body,
             headers: {
-                ...req.headers,
+                ...headersToForward,
                 'X-Forwarded-For': req.ip,
                 'X-Forwarded-Proto': req.protocol,
                 'X-Forwarded-Host': req.hostname
@@ -111,16 +127,6 @@ app.use(async (req, res) => {
             });
         }
     }
-});
-
-// Health check endpoint
-app.get('/health', (req, res) => {
-    res.json({
-        success: true,
-        service: 'gateway',
-        status: 'healthy',
-        timestamp: new Date()
-    });
 });
 
 // Start gateway server

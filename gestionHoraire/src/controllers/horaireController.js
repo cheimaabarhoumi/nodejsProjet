@@ -50,16 +50,22 @@ exports.getHoraireById = async (req, res) => {
 exports.updateHoraire = async (req, res) => {
   try {
     const { heure, date } = req.body;
+    
+    // Construire l'objet de mise à jour avec seulement les champs fournis
+    const updateData = { updatedAt: Date.now() };
+    if (heure !== undefined) updateData.heure = heure;
+    if (date !== undefined) updateData.date = new Date(date);
+    
     const horaire = await Horaire.findByIdAndUpdate(
       req.params.id,
-      { heure, date: new Date(date), updatedAt: Date.now() },
+      updateData,
       { new: true }
     );
     if (!horaire) {
       console.log(`[UPDATE HORAIRE] Error - Horaire ${req.params.id} not found`);
       return res.status(404).json({ message: 'Horaire non trouvé' });
     }
-    console.log(`[UPDATE HORAIRE] Success - Horaire updated to ${heure} on ${date}`);
+    console.log(`[UPDATE HORAIRE] Success - Horaire updated`);
     res.json(horaire);
   } catch (error) {
     console.error(`[UPDATE HORAIRE] Error - ${error.message}`);

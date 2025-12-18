@@ -18,8 +18,10 @@ const verifyUser = asyncHandler(async (req, res) => {
     const user = await User.findOne({ verificationToken: token });
 
     if (!user) {
-        res.status(400);
-        throw new Error('Token de vérification invalide');
+        return res.status(400).json({
+            success: false,
+            message: 'Token de vérification invalide'
+        });
     }
 
     user.isVerified = true;
@@ -37,8 +39,10 @@ const registerUser = asyncHandler(async (req, res) => {
     // Vérifier si l'utilisateur existe déjà
     const userExists = await User.findOne({ email });
     if (userExists) {
-        res.status(400);
-        throw new Error('Utilisateur déjà existant');
+        return res.status(400).json({
+            success: false,
+            message: 'Utilisateur déjà existant'
+        });
     }
 
     // Hasher le mot de passe
@@ -85,8 +89,10 @@ const registerUser = asyncHandler(async (req, res) => {
             token: generateToken(user._id) // Génération du JWT
         });
     } else {
-        res.status(400);
-        throw new Error('Données invalides');
+        return res.status(400).json({
+            success: false,
+            message: 'Données invalides'
+        });
     }
 });
 
@@ -99,8 +105,10 @@ const loginUser = asyncHandler(async (req, res) => {
 
     // Vérification si le compte est confirmé
     if (user && !user.isVerified) {
-        res.status(401);
-        throw new Error('Veuillez vérifier votre compte avant de vous connecter');
+        return res.status(401).json({
+            success: false,
+            message: 'Veuillez vérifier votre compte avant de vous connecter'
+        });
     }
 
     if (user && (await bcrypt.compare(password, user.password))) {
@@ -119,8 +127,10 @@ const loginUser = asyncHandler(async (req, res) => {
             token: generateToken(user._id)
         });
     } else {
-        res.status(401);
-        throw new Error('Email ou mot de passe invalide');
+        return res.status(401).json({
+            success: false,
+            message: 'Email ou mot de passe invalide'
+        });
     }
 });
 
@@ -138,12 +148,16 @@ const updateUser = asyncHandler(async (req, res) => {
     const user = await User.findById(req.params.id);
 
     if (!user) {
-        res.status(404);
-        throw new Error('Utilisateur non trouvé');
+        return res.status(404).json({
+            success: false,
+            message: 'Utilisateur non trouvé'
+        });
     }
     if (req.user.id !== user.id && req.user.role !== 'admin') {
-        res.status(403);
-        throw new Error('Action non autorisée');
+        return res.status(403).json({
+            success: false,
+            message: 'Action non autorisée'
+        });
     }
 
 
@@ -191,14 +205,18 @@ const deleteUser = asyncHandler(async (req, res) => {
     const user = await User.findById(req.params.id);
 
     if (!user) {
-        res.status(404);
-        throw new Error('Utilisateur non trouvé');
+        return res.status(404).json({
+            success: false,
+            message: 'Utilisateur non trouvé'
+        });
     }
 
-    // Sécurité : seul l’utilisateur lui-même ou un admin peut supprimer
+    // Sécurité : seul l'utilisateur lui-même ou un admin peut supprimer
     if (req.user.id !== user.id && req.user.role !== 'admin') {
-        res.status(403);
-        throw new Error('Action non autorisée');
+        return res.status(403).json({
+            success: false,
+            message: 'Action non autorisée'
+        });
     }
     const userDeleted = await User.findByIdAndDelete(req.params.id);
 
@@ -218,14 +236,18 @@ const getUserById = asyncHandler(async (req, res) => {
     const user = await User.findById(req.params.id).select('-password'); // ne pas renvoyer le mot de passe
 
     if (!user) {
-        res.status(404);
-        throw new Error('Utilisateur non trouvé');
+        return res.status(404).json({
+            success: false,
+            message: 'Utilisateur non trouvé'
+        });
     }
 
-    // Sécurité : seul l’utilisateur ou un admin peut voir
+    // Sécurité : seul l'utilisateur ou un admin peut voir
     if (req.user.id !== user.id && req.user.role !== 'admin') {
-        res.status(403);
-        throw new Error('Action non autorisée');
+        return res.status(403).json({
+            success: false,
+            message: 'Action non autorisée'
+        });
     }
 
     res.json(user);
@@ -234,8 +256,10 @@ const getUserById = asyncHandler(async (req, res) => {
 // Récupérer tous les utilisateurs (admin uniquement)
 const getAllUsers = asyncHandler(async (req, res) => {
     if (req.user.role !== 'admin') {
-        res.status(403);
-        throw new Error('Action non autorisée');
+        return res.status(403).json({
+            success: false,
+            message: 'Action non autorisée'
+        });
     }
 
     const users = await User.find().select('-password');
@@ -283,8 +307,10 @@ const resetPassword = asyncHandler(async (req, res) => {
         resetPasswordExpire: { $gt: Date.now() } // Token non expiré
     });
     if (!user) {
-        res.status(400);
-        throw new Error('Token invalide ou expiré');
+        return res.status(400).json({
+            success: false,
+            message: 'Token invalide ou expiré'
+        });
     }
 
     // Mettre à jour le mot de passe

@@ -11,7 +11,7 @@ async function registerService(serviceName, port, version = '1.0.0') {
     try {
         const serviceData = {
             name: serviceName,
-            address: 'localhost',
+            address: process.env.SERVICE_HOST || serviceName,
             port: port,
             version: version,
             health_check_url: '/health'

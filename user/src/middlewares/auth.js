@@ -25,12 +25,16 @@ const protect = asyncHandler(async (req, res, next) => {
             next(); // Passer à la route suivante
         } catch (error) {
             console.error('[ERROR] JWT error:', error.message);
-            res.status(401);
-            throw new Error('Non autorisé, token invalide');
+            return res.status(401).json({
+                success: false,
+                message: 'Non autorisé, token invalide'
+            });
         }
     } else {
-        res.status(401);
-        throw new Error('Non autorisé, token manquant');
+        return res.status(401).json({
+            success: false,
+            message: 'Non autorisé, token manquant'
+        });
     }
 
 });

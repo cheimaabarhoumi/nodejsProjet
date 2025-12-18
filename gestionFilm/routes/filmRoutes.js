@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const ctrl = require('../controllers/filmController');
 const { validate } = require('../middl/validatefilmone');
+const { validateUpdate } = require('../middl/validatefilmupdate');
 
 // ⭐ Routes spéciales (doivent être AVANT /:id)
 router.get('/search', ctrl.searchAndFilter);
@@ -17,7 +18,7 @@ router.post('/:id/watchlist', ctrl.addToWatchlist); // Ajouter / retirer watchli
 router.post('/', validate, ctrl.createFilm);
 router.get('/', ctrl.getFilms);
 router.get('/:id', ctrl.getFilm);
-router.put('/:id', validate, ctrl.updateFilm);
+router.put('/:id', validateUpdate, ctrl.updateFilm);
 router.delete('/:id', ctrl.deleteFilm);
 
 module.exports = router;

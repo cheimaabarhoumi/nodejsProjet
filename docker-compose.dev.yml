@@ -1,0 +1,243 @@
+version: '3.8'
+
+# ============================================================================
+# CINEMA MICROSERVICES - DOCKER COMPOSE DEVELOPMENT
+# Version avec hot-reload et volumes pour le développement
+# ============================================================================
+
+services:
+  # ==========================================================================
+  # BASE DE DONNÉES
+  # ==========================================================================
+  mongodb:
+    image: mongo:7.0
+    container_name: cinema-mongodb-dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    volumes:
+      - mongodb_data_dev:/data/db
+    networks:
+      - cinema-network-dev
+
+  # ==========================================================================
+  # INFRASTRUCTURE
+  # ==========================================================================
+  service-discovery:
+    build:
+      context: ./service-discovery
+      dockerfile: Dockerfile
+    container_name: cinema-service-discovery-dev
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - DISCOVERY_PORT=4000
+    volumes:
+      - ./service-discovery:/app
+      - /app/node_modules
+    command: npm run dev
+    networks:
+      - cinema-network-dev
+
+  gateway:
+    build:
+      context: ./getway
+      dockerfile: Dockerfile
+    container_name: cinema-gateway-dev
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - GATEWAY_PORT=5000
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./getway:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+  entrypoint:
+    build:
+      context: ./entrypoint
+      dockerfile: Dockerfile
+    container_name: cinema-entrypoint-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - GATEWAY_URL=http://gateway:5000
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./entrypoint:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - gateway
+    networks:
+      - cinema-network-dev
+
+  # ==========================================================================
+  # MICROSERVICES
+  # ==========================================================================
+  service-users:
+    build:
+      context: ./user
+      dockerfile: Dockerfile
+    container_name: cinema-service-users-dev
+    restart: unless-stopped
+    ports:
+      - "3006:3006"
+    environment:
+      - NODE_ENV=development
+      - PORT=3006
+      - MONGO_URI=mongodb://mongodb:27017/service_users
+      - DISCOVERY_URL=http://service-discovery:4000
+      - JWT_SECRET=dev_jwt_secret
+    volumes:
+      - ./user:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+  service-films:
+    build:
+      context: ./gestionFilm
+      dockerfile: Dockerfile
+    container_name: cinema-service-films-dev
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - MONGO_URI=mongodb://mongodb:27017/service_films
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./gestionFilm:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+  service-horaires:
+    build:
+      context: ./gestionHoraire
+      dockerfile: Dockerfile
+    container_name: cinema-service-horaires-dev
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=development
+      - PORT=3002
+      - MONGO_URI=mongodb://mongodb:27017/service_horaires
+      - DISCOVERY_URL=http://service-discovery:4000
+      - GATEWAY_URL=http://gateway:5000
+    volumes:
+      - ./gestionHoraire:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+      - gateway
+    networks:
+      - cinema-network-dev
+
+  service-reservations:
+    build:
+      context: ./gestionReservation
+      dockerfile: Dockerfile
+    container_name: cinema-service-reservations-dev
+    restart: unless-stopped
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=development
+      - PORT=3003
+      - MONGO_URI=mongodb://mongodb:27017/cinema
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./gestionReservation:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+  service-reviews:
+    build:
+      context: ./gestionReviews
+      dockerfile: Dockerfile
+    container_name: cinema-service-reviews-dev
+    restart: unless-stopped
+    ports:
+      - "3004:3004"
+    environment:
+      - NODE_ENV=development
+      - PORT=3004
+      - MONGO_URI=mongodb://mongodb:27017/reviews-db
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./gestionReviews:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+  service-salles:
+    build:
+      context: ./gestionSalles
+      dockerfile: Dockerfile
+    container_name: cinema-service-salles-dev
+    restart: unless-stopped
+    ports:
+      - "3005:3005"
+    environment:
+      - NODE_ENV=development
+      - PORT=3005
+      - SERVICE_SALLES_PORT=3005
+      - MONGO_URI=mongodb://mongodb:27017/cinema_management
+      - DISCOVERY_URL=http://service-discovery:4000
+    volumes:
+      - ./gestionSalles:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - mongodb
+      - service-discovery
+    networks:
+      - cinema-network-dev
+
+networks:
+  cinema-network-dev:
+    driver: bridge
+    name: cinema-dev-network
+
+volumes:
+  mongodb_data_dev:
+    driver: local
+    name: cinema-mongodb-data-dev
