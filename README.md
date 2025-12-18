@@ -9,7 +9,7 @@
 
 ### Projet Académique - ESPRIT (École Supérieure Privée d'Ingénierie et de Technologies)
 
-**Réalisé par** : Cheima  
+**Réalisé par** : Cheima barhoumi
 **Encadré par** : oussema sellemi  
 **Année Académique** : 2024-2025  
 **Département** :  Informatique
@@ -710,10 +710,15 @@ docker-compose ps
 ## 👥 Équipe
 
 ### Développeur
-- **Chaima** - Architecture et développement complet
+- **Chaima Barhoumi** -
+- - **Rania jandoubi** -
+- - **Hareb cheridy** -
+- - **Eya abassi** -
+- - **Taha haj sghayer** -
+- - **Youssef ben rajab** -
 
 ### Encadrement
-- **[Nom de l'encadrant]** - Supervision académique
+- **Oussema sellemi** - Supervision académique
 
 ### Institution
 - **ESPRIT** - École Supérieure Privée d'Ingénierie et de Technologies
