@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const uri = 'mongodb://127.0.0.1:27017/cinema_reservation'; // nom de base au choix
+    const uri = process.env.MONGO_URI ||'mongodb://admin:admin123@mongodb:27017/cinema?authSource=admin'; // nom de base au choix
 
     await mongoose.connect(uri, {
       useNewUrlParser: true,
